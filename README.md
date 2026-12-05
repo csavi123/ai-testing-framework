@@ -38,4 +38,8 @@ cp .env.example .env        # then fill in real values
 
 ## Status
 
-Repository setup. No framework code yet.
+- ✅ Architecture and design principles defined (see `CLAUDE.md`)
+- ✅ VivaPrep golden set versioned: 25 cases, read-only and fingerprinted (`suites/vivaprep/`)
+- ⏭️ Next: design the Run Record, the contract between execution and evaluation
+
+No framework code yet: the design comes first.

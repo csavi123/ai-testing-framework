@@ -78,8 +78,8 @@ Then, **only with my approval**:
   **problem → decision/experiment → result (with numbers) → learning**, plus the next step.
   Failures and things that didn't work are recorded too, in the same shape.
 - **`docs/DECISIONS.md`**: meaningful architectural and engineering decisions only, numbered
-  (`D001`, `D002`, …). Each entry: context/problem, decision, alternatives considered, trade-offs,
-  why we chose it, evidence (if any). Not for small implementation details. Rule of thumb:
+  (`D001`, `D002`, …). Keep each entry **brief: 4 bullets** (Decision, Why, Alternatives, Trade-off),
+  easy to scan for interview prep. Not for small implementation details. Rule of thumb:
   if I could be asked "why did you do it this way?" in an interview, it belongs here.
 - Both files double as interview preparation material: write them clearly enough to re-read months later.
 
