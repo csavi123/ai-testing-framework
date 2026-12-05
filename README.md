@@ -22,7 +22,6 @@ Test Data → Execution → Run Record → Evaluation → Reporting / CI Quality
 | Suite | Application | Status |
 |---|---|---|
 | `suites/vivaprep/` | VivaPrep AI: RAG study tutor with a Claude-powered agent | In progress |
-| `suites/pantrypal/` | PantryPal AI | Planned |
 
 The framework contains no application-specific code. Each application gets its own suite:
 adapter, configuration and test data.
