@@ -138,14 +138,8 @@ Test Data → Execution → Run Record → Evaluation → Reporting / CI Quality
 - **Open decision:** run application evaluations *through* pytest, or as scripts that write results
   and then use pytest to assert CI thresholds. Don't decide early. Record the trade-offs when we get there.
 
-## VivaPrep API (temporary: move to `suites/vivaprep/README.md` when that folder is created)
-- `POST /ask`: RagResult: question, answer (GroundedAnswer: citations, in_course), retrieved chunks,
-  invalid citations, cost_usd, latency_s
-- `POST /chat`: answer, trace (tool calls), model_calls, input_tokens, output_tokens, cost_usd
-- `POST /quiz`: generates a quiz
-- `GET /sessions`: available sessions
-- `GET /health`: health check
-- Auth: token (`VIVAPREP_API_TOKEN`)
+## VivaPrep API
+- The API contract lives in `suites/vivaprep/README.md`. Read it before working on the VivaPrep adapter.
 
 ## Baseline (historical, from ai-compass, not guaranteed)
 - Baseline datasets in `../ai-compass/evals/datasets/`: `session01.jsonl` (25 golden questions,
