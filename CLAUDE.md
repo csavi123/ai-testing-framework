@@ -187,5 +187,6 @@ ai-testing-framework/
 - Python 3.12, venv. Other packages are added only when a step needs them, with a reason.
 
 ## Where we are now
-- 2026-12-05: Step 1 (CLAUDE.md) in progress. Next: Step 2 repo setup → Step 3 RunRecord design.
+- 2026-12-05: Setup done; VivaPrep golden set versioned (D001).
+  Next: Part 2, Run Record: branch `runrecord-design` → field draft in `docs/runrecord-design.md`.
 - Update this section at the end of each session (with my approval).
