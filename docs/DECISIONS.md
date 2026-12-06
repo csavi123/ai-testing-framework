@@ -11,3 +11,9 @@
 - **Why:** The three disagree (tool arguments alone: `args`, `input_parameters`, `gen_ai.tool.call.arguments`), so no single schema is "standard". Familiar names help readers without adding a dependency.
 - **Alternatives:** Adopt Ragas names (ties the record to one library); purely own names (less familiar). Put expected answers in the record, as Ragas/DeepEval do (re-scoring with a corrected answer key would need re-runs).
 - **Trade-off:** Converting to Ragas/DeepEval formats needs a small converter at evaluation time.
+
+## D003: Dependencies in requirements.txt with exact pins (2026-12-06)
+- **Decision:** List direct dependencies only (`pydantic`, `pytest`) in `requirements.txt`, pinned with `==`.
+- **Why:** Reproducible installs with the simplest, most familiar format; nothing in the project needs packaging yet.
+- **Alternatives:** `pyproject.toml` (modern standard, needed if `framework/` becomes installable; more concepts now); full lock file via `pip freeze` (pins transitive packages too; more noise).
+- **Trade-off:** Transitive dependencies aren't pinned and may drift; add a lock file if that ever causes a failure.
