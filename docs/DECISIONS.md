@@ -5,3 +5,9 @@
 - **Why:** Reproducing a baseline requires identical test data.
 - **Alternatives:** Reference an external path, which isn't reproducible from a fresh clone. Rewrite into a new format, which makes scores no longer comparable.
 - **Trade-off:** Copies can drift; the fingerprint detects it.
+
+## D002: Run Record field names: framework-independent, borrowing familiar conventions (2026-12-06)
+- **Decision:** Own field names, borrowing from Ragas, DeepEval and OpenTelemetry where they agree (`input`, `response`, `retrieved_contexts`, `input_tokens`, `error_type`). Keep the richer `RetrievedChunk` (`text`, `source_id`, `rank`, `score`, `metadata`). Expected answers stay in the dataset, linked by `case_id`.
+- **Why:** The three disagree (tool arguments alone: `args`, `input_parameters`, `gen_ai.tool.call.arguments`), so no single schema is "standard". Familiar names help readers without adding a dependency.
+- **Alternatives:** Adopt Ragas names (ties the record to one library); purely own names (less familiar). Put expected answers in the record, as Ragas/DeepEval do (re-scoring with a corrected answer key would need re-runs).
+- **Trade-off:** Converting to Ragas/DeepEval formats needs a small converter at evaluation time.
