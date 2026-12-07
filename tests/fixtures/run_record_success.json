@@ -1,0 +1,61 @@
+{
+  "record_id": "rec-0002",
+  "case_id": "s1-04",
+  "run_id": "2026-12-06-r1",
+  "case_execution_id": "exec-0002",
+  "turn_index": null,
+  "attempt_number": 1,
+  "is_final_attempt": true,
+  "suite": "vivaprep",
+  "endpoint": "/ask",
+  "dataset": "session01.jsonl@9714f98",
+  "started_at": "2026-12-06T10:16:05Z",
+  "completed_at": "2026-12-06T10:16:07Z",
+  "input": "Walk through what one forward pass does with the input 'The capital of France is'. Does the forward pass itself choose 'Paris'?",
+  "request_payload": {
+    "question": "Walk through what one forward pass does with the input 'The capital of France is'. Does the forward pass itself choose 'Paris'?"
+  },
+  "response": "The model processes the input tokens and returns a probability for every token in its vocabulary, with ' Paris' scoring very high. The forward pass does not choose: a separate sampling step picks the next token.",
+  "citations": ["chunk-s1-forward-pass-01", "chunk-s1-sampling-02"],
+  "raw_response": {
+    "answer": {
+      "text": "The model processes the input tokens and returns a probability for every token in its vocabulary, with ' Paris' scoring very high. The forward pass does not choose: a separate sampling step picks the next token.",
+      "citations": ["chunk-s1-forward-pass-01", "chunk-s1-sampling-02"],
+      "in_course": true
+    },
+    "invalid_citations": [],
+    "cost_usd": 0.0005,
+    "latency_s": 2.4
+  },
+  "retrieved_contexts": [
+    {
+      "text": "A forward pass takes a sequence of tokens and returns a score for every token in the vocabulary.",
+      "source_id": "chunk-s1-forward-pass-01",
+      "rank": 1,
+      "score": 0.82,
+      "metadata": {"section": "S1"}
+    },
+    {
+      "text": "Choosing the next token is a separate step: it samples from the probability distribution.",
+      "source_id": "chunk-s1-sampling-02",
+      "rank": 2,
+      "score": 0.77,
+      "metadata": {"section": "S1"}
+    }
+  ],
+  "tool_calls": null,
+  "status": "success",
+  "error_type": null,
+  "error_message": null,
+  "http_status": 200,
+  "latency_s": 2.61,
+  "app_latency_s": 2.4,
+  "cost_usd": 0.0005,
+  "input_tokens": 1850,
+  "output_tokens": 120,
+  "model_calls": 1,
+  "framework_version": "d846697",
+  "run_config": {"timeout_s": 30, "max_retries": 0},
+  "app_version": null,
+  "model": null
+}
