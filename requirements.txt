@@ -1,0 +1,5 @@
+# Data models and validation (Run Record)
+pydantic==2.14.4
+
+# Tests for the framework itself
+pytest==9.2.0

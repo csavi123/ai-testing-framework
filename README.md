@@ -33,13 +33,16 @@ Requires Python 3.12.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env        # then fill in real values
+pytest -v                   # runs the framework's own tests
 ```
 
 ## Status
 
 - ✅ Architecture and design principles defined (see `CLAUDE.md`)
 - ✅ VivaPrep golden set versioned: 25 cases, read-only and fingerprinted (`suites/vivaprep/`)
-- ⏭️ Next: design the Run Record, the contract between execution and evaluation
+- ✅ Run Record designed, implemented (Pydantic) and tested: 10 passing tests (`framework/`, `tests/`)
+- ⏭️ Next: Execution, calling VivaPrep over HTTP and saving Run Records
 
-No framework code yet: the design comes first.
+Design first, then code: see `docs/run-record-design.md` and `docs/DECISIONS.md`.
