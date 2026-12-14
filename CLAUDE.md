@@ -188,5 +188,7 @@ ai-testing-framework/
 
 ## Where we are now
 - 2026-12-05: Setup done; VivaPrep golden set versioned (D001).
-  Next: Part 2, Run Record: branch `runrecord-design` → field draft in `docs/runrecord-design.md`.
+- 2026-12-07: Part 2 done (PR #2): Run Record design (`docs/run-record-design.md`), D002–D003,
+  Pydantic model `framework/run_record.py`, fixtures, 10 passing tests.
+  Next: Part 3, Execution: branch `execution-layer` → capture one real VivaPrep `/ask` response.
 - Update this section at the end of each session (with my approval).
