@@ -32,7 +32,7 @@ Convention: `None` means "not reported / not available". It is never the same as
 | `input` | `str` | Yes | The user's question as sent. Evaluators judge the answer against it (relevance, correctness). |
 | `request_payload` | `dict` | Yes | The exact JSON body sent, **without auth headers or token**. For multi-turn, includes the full message history sent for that turn. Lets a run be reproduced and debugged. |
 | `response` | `str \| None` | No (None when the call failed) | The answer text. The main thing semantic evaluators judge. |
-| `citations` | `list[str] \| None` | No (None if the app doesn't return citations) | The citations as the app returned them. A deterministic evaluator checks them against `retrieved_contexts`. |
+| `citations` | `list[Citation] \| None` | No (None = app doesn't return citations; `[]` = answer cited nothing) | Citations normalized by the adapter (D004). A deterministic evaluator checks each quote against the cited chunk in `retrieved_contexts`. |
 | `raw_response` | `dict \| None` | No (None when there was no parseable body) | The full response body. Keeps app-specific fields (e.g. VivaPrep's `in_course`, `invalid_citations`) without adding them to the framework. |
 
 ## 3. Retrieved context and tool calls
@@ -46,7 +46,7 @@ Convention: `None` means "not reported / not available". It is never the same as
 |---|---|---|---|
 | `text` | `str` | Yes | The content the model actually saw. The fix for the old "IDs only" problem. |
 | `source_id` | `str \| None` | No | Identifies the chunk/document, for retrieval hit/miss checks. |
-| `rank` | `int \| None` | No | Position in the results (1 = top). Needed for precision@k-style metrics. |
+| `rank` | `int \| None` | No | Position in the results (1 = top). Needed for precision@k-style metrics. If the app sends no rank, the adapter uses list order (D004). |
 | `score` | `float \| None` | No | Retriever similarity score, if reported. Useful for debugging misses. |
 | `metadata` | `dict` | No (default `{}`) | App-specific details (e.g. VivaPrep's session/section). Kept, but not part of the framework's contract. |
 
@@ -57,6 +57,12 @@ Convention: `None` means "not reported / not available". It is never the same as
 | `arguments` | `dict` | Yes (may be `{}`) | What it was called with. Evaluators check "right arguments". |
 | `result` | `str \| None` | No | What the tool returned, if the trace includes it. Shows whether the agent used the result. |
 | `error` | `str \| None` | No | Tool failure message. Needed to judge failure handling and recovery. |
+
+**`Citation`** (added 2026-12-14, D004)
+| Field | Type | Required? | Why |
+|---|---|---|---|
+| `source_id` | `str \| None` | No (None if the reference can't be resolved) | Which retrieved chunk is cited; joins to `RetrievedChunk.source_id`. |
+| `quote` | `str \| None` | No (None if the app cites without quoting) | The exact text the answer relies on; lets an evaluator check it appears in the chunk. |
 
 ## 4. Status and errors
 | Field | Type | Required? | Why it's needed (who reads it) |
@@ -164,6 +170,12 @@ Convention: `None` means "not reported / not available". It is never the same as
 | 5. Timing | **Clarify** `latency_s` = this attempt's duration only, measured with a monotonic clock | Q4 |
 | 6. Model/config | No change: all four fields stay per record | Q1 |
 | Timeout check | Add the new fields; use `status: "error"` | All |
+
+## Schema changes after the first real `/ask` response (2026-12-14)
+| Group | Change | Source |
+|---|---|---|
+| 2. Request/response | **Change** `citations` from `list[str]` to `list[Citation]` (`source_id`, `quote`) | D004 |
+| 3. Retrieved context | **Clarify** `rank`: adapter derives it from list order when the app sends none | D004 |
 
 ## Future questions (deferred)
 - **Conversation continuation (Part 3, Execution):** if a turn's final attempt fails, does the conversation continue? Later turns' message history would be missing that turn's answer. Execution-policy decision; no schema fields for it now.

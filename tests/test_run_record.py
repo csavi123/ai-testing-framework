@@ -133,3 +133,12 @@ def test_json_round_trip_gives_identical_record(success_data):
     loaded = RunRecord.model_validate_json(saved_text)
 
     assert loaded == original
+
+
+def test_citation_as_plain_string_is_rejected(success_data):
+    #citations must be objects {source_id, quote};plain IDs would lose the quote.
+    success_data["citations"] = ["chunk-s1-forward-pass-01"]
+
+    with pytest.raises(ValidationError):
+        RunRecord.model_validate(success_data)
+        
