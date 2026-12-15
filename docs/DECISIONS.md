@@ -17,3 +17,15 @@
 - **Why:** Reproducible installs with the simplest, most familiar format; nothing in the project needs packaging yet.
 - **Alternatives:** `pyproject.toml` (modern standard, needed if `framework/` becomes installable; more concepts now); full lock file via `pip freeze` (pins transitive packages too; more noise).
 - **Trade-off:** Transitive dependencies aren't pinned and may drift; add a lock file if that ever causes a failure.
+
+## D004: Citations keep their quote; rank from list order (2026-12-14)
+- **Decision:** `citations` becomes `list[Citation]` (`source_id`, `quote`), replacing `list[str]`. The adapter maps the app's reference to a chunk `source_id` (VivaPrep: `block` = 1-based position in `chunks`). If the app sends no rank, the adapter sets `rank` from list order.
+- **Why:** The first real `/ask` response showed citations as `{block, quote}` and chunks sorted by score but with no rank. Plain IDs would lose the quote, which citation-faithfulness checks need.
+- **Alternatives:** Keep `list[str]` of chunk IDs (simpler; loses quotes; duplicates when one chunk is cited twice); a list of quote strings (loses which chunk); `rank = None` (strictly "not reported"; loses order).
+- **Trade-off:** A schema change after Part 2 (fixture + 1 new test). The `block` → chunk mapping is inferred from one sample (4/4 quotes matched) and must be re-checked on the full run.
+
+## D005: Runner design: httpx, generic runner, app specifics in the suite (2026-12-14)
+- **Decision:** Call apps with `httpx`, synchronously, one call at a time. `framework/runner.py` posts, times, classifies failures and builds the RunRecord; it receives the app's parse function. VivaPrep's URL, header and body live in `suites/vivaprep/run_ask.py`. Details: `docs/execution-design.md`.
+- **Why:** `httpx.MockTransport` fakes any reply (200, 502, timeout) in tests with no server or extra package. Keeping app specifics in the suite preserves the black-box rule.
+- **Alternatives:** `urllib` (no dependency; clumsy errors and timeouts); `requests` (familiar; tests need another package); async (faster for many calls; more concepts, no need at 25 calls); all runner code in the suite (simpler now; harder to reuse for a second app).
+- **Trade-off:** One more dependency, and passing a function as a parameter is a small abstraction, justified by keeping `framework/` app-independent.

@@ -16,7 +16,10 @@
     "question": "Walk through what one forward pass does with the input 'The capital of France is'. Does the forward pass itself choose 'Paris'?"
   },
   "response": "The model processes the input tokens and returns a probability for every token in its vocabulary, with ' Paris' scoring very high. The forward pass does not choose: a separate sampling step picks the next token.",
-  "citations": ["chunk-s1-forward-pass-01", "chunk-s1-sampling-02"],
+  "citations": [
+     {"source_id": "chunk-s1-forward-pass-01", "quote": "returns a score for every token in the vocabulary"},
+     {"source_id": "chunk-s1-sampling-02", "quote": "Choosing the next token is a separate step"}
+  ],
   "raw_response": {
     "answer": {
       "text": "The model processes the input tokens and returns a probability for every token in its vocabulary, with ' Paris' scoring very high. The forward pass does not choose: a separate sampling step picks the next token.",

@@ -54,6 +54,21 @@ class ToolCall(BaseModel):
     error: str | None = None
 
 
+class Citation(BaseModel):
+    """One citation in the answer: which retrieved chunk it points to, and the quoted text."""
+
+    # Reject unknown fields, so a typo like "qoute" fails instead of being silently dropped.
+    model_config = ConfigDict(extra="forbid")
+
+    # Which retrieved chunk is cited; matches RetrievedChunk.source_id so Evaluation can join them.
+    # None if the app's reference can't be resolved to a retrieved chunk.
+    source_id: str | None = None
+
+    # The exact text the answer relies on; needed to check the quote really appears in the chunk.
+    # None if the app cites without quoting.
+    quote: str | None = None
+
+
 class RunRecord(BaseModel):
     """Captures the evidence and outcome of one test execution attempt.
 
@@ -95,8 +110,9 @@ class RunRecord(BaseModel):
     request_payload: dict
     # The answer text. None when the call failed.
     response: str | None = None
-    # Citations as the app returned them. None if the app doesn't return citations.
-    citations: list[str] | None = None
+    # Citations from the answer, normalized by the adapter (e.g. VivaPrep block -> source_id).
+    # None if the app doesn't return citations; [] if the answer cited nothing.
+    citations: list[Citation] | None = None
     # Full response body, kept intact. App-specific fields and error codes live here.
     raw_response: dict | None = None
 
