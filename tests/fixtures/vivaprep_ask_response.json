@@ -1,0 +1,46 @@
+{
+  "question": "What is LLM",
+  "answer": {
+    "answer": "An LLM is a **function** that predicts the **next token** in a sequence of text.",
+    "citations": [
+      {
+        "block": 1,
+        "quote": "A large language model is a function. It takes a sequence of tokens, which for now you can read as \"chunks of text\", and it returns a prediction about what token comes next."
+      },
+      {
+        "block": 3,
+        "quote": "The quantity being computed is plausibility of continuation."
+      }
+    ],
+    "in_course": true
+  },
+  "chunks": [
+    {
+      "chunk_id": "s01-c001",
+      "session": 1,
+      "subtopic": "01 A model is a next-token predictor",
+      "heading_path": "How LLMs actually work > 01 A model is a next-token predictor > The whole mechanism, stated once",
+      "text": "A large language model is a function. It takes a sequence of tokens, which for now you can read as \"chunks of text\", and it returns a prediction about what token comes next.",
+      "score": 0.5160183002937863
+    },
+    {
+      "chunk_id": "s01-c005",
+      "session": 1,
+      "subtopic": "01 A model is a next-token predictor",
+      "heading_path": "How LLMs actually work > 01 A model is a next-token predictor > Why this is the first lesson",
+      "text": "You check for grounding because nothing in the loop checks for truth.",
+      "score": 0.4897722005844116
+    },
+    {
+      "chunk_id": "s01-c003",
+      "session": 1,
+      "subtopic": "01 A model is a next-token predictor",
+      "heading_path": "How LLMs actually work > 01 A model is a next-token predictor > What is not in the loop",
+      "text": "There is no notion of truth. Nothing in the forward pass evaluates whether a candidate token would make the sentence true. The quantity being computed is plausibility of continuation.",
+      "score": 0.48109233379364014
+    }
+  ],
+  "invalid_citations": [],
+  "cost_usd": 0.0005348,
+  "latency_s": 3.015936833980959
+}
