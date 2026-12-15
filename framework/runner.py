@@ -30,9 +30,10 @@ def get_framework_version():
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=REPO_ROOT, capture_output=True, text=True, check=True,
         ).stdout.strip()
-        # --untracked-files=no: personal untracked files don't make the code "dirty".
+        # Only code that runs counts: changed OR new (untracked) files in framework/ or suites/.
+        # Files elsewhere (e.g. personal notes) don't make a run "dirty".
         changes = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no"],
+            ["git", "status", "--porcelain", "--", "framework", "suites"],
             cwd=REPO_ROOT, capture_output=True, text=True, check=True,
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):

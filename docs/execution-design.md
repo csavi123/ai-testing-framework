@@ -52,7 +52,8 @@ switched on later. When on: retry only `timeout`, `connection_error` and 5xx; ne
 `run_id` = UTC start time (`20261214-153000`); `case_execution_id` = `<run_id>-<case_id>`;
 `record_id` = `<case_execution_id>-a<attempt>`. Easy to read and grep; unique enough for local runs.
 
-**R6. `framework_version` = git short commit**, plus `-dirty` if there are uncommitted changes,
+**R6. `framework_version` = git short commit**, plus `-dirty` if there are uncommitted changes
+or new files in `framework/` or `suites/` (files elsewhere, e.g. personal notes, don't count),
 so a record never claims a commit that doesn't match the code that ran.
 
 **R7. Where code lives.**
