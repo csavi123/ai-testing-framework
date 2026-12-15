@@ -3,3 +3,6 @@ pydantic==2.14.4
 
 # Tests for the framework itself
 pytest==9.2.0
+
+# Read settings (VivaPrep URL, token) from .env, so secrets stay out of code and the shell history
+python-dotenv==1.2.4
